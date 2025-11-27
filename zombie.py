@@ -173,9 +173,9 @@ class Zombie:
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
-        a1 = Action("목적지 설정", self.set_target_location, 800, 800)
+        #a1 = Action("목적지 설정", self.set_target_location, 800, 800)
         a2 = Action("목적지로 이동", self.move_to)
-        root = move_to_target_location = Sequence("지정된 위치로 이동", a1, a2)
+        #move_to_target_location = Sequence("지정된 위치로 이동", a1, a2)
 
         a3 = Action("랜덤위치 설정", self.set_random_location)
         wander = Sequence("랜덤 위치로 이동", a3, a2)
@@ -185,7 +185,7 @@ class Zombie:
         a5 = Action("소년으로부터 도망", self.runaway_from_boy)
         chase_boy_if_nearly = Sequence("소년이 근처에 있으면 추적", c1, a4)
         runaway_if_nearly = Sequence("소년이 근처에 있으면 도망", c1, a5)
-        chase_or_wander = Selector("추적 아니면 배회", chase_boy_if_nearly, wander)
+        #chase_or_wander = Selector("추적 아니면 배회", chase_boy_if_nearly, wander)
 
         #a5 = Action("순찰 위치 획득", self.get_patrol_location)
         #patrol = Sequence("순찰", a5, a2)
