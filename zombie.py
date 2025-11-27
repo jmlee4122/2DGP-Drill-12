@@ -143,14 +143,20 @@ class Zombie:
     def move_to_boy(self, r=0.5):
         # 여기를 채우시오.
         self.state = 'Walk'
-        # 소년 쪽으로 살짝 이동
-        self.move_little_to(common.boy.x, common.boy.y)
+        if self.ball_count < common.boy.ball_count: # 도망
+            self.runaway_from_boy(common.boy.x, common.boy.y)
+        else: #추적
+            # 소년 쪽으로 살짝 이동
+            self.move_little_to(common.boy.x, common.boy.y)
+
         # 좀비가 소년에게 도착했는지 검사
         if self.distance_less_than(self.x, self.y, common.boy.x, common.boy.y, r):
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.RUNNING
 
+    def runaway_from_boy(self, x, y):
+        pass
 
     def get_patrol_location(self): # 다음 순찰 위치 획득
         # 여기를 채우시오.
@@ -170,14 +176,16 @@ class Zombie:
 
         c1 = Condition("소년이 근처에 있는가", self.if_boy_nearby, 7)
         a4 = Action("소년 추적", self.move_to_boy)
+        a5 = Action("소년으로부터 도망", self.runaway_from_boy)
         chase_boy_if_nearly = Sequence("소년이 근처에 있으면 추적", c1, a4)
-
+        runaway_if_nearly = Sequence("소년이 근처에 있으면 도망", c1, a5)
         chase_or_wander = Selector("추적 아니면 배회", chase_boy_if_nearly, wander)
 
-        a5 = Action("순찰 위치 획득", self.get_patrol_location)
-        patrol = Sequence("순찰", a5, a2)
-
-        root = chase_or_patrol = Selector("추적 아니면 순찰", chase_boy_if_nearly, patrol)
+        #a5 = Action("순찰 위치 획득", self.get_patrol_location)
+        #patrol = Sequence("순찰", a5, a2)
+        root = chase_or_runaway_or_wander = Selector(
+            "추적 아니면 도망 아니면 배회",chase_boy_if_nearly, runaway_if_nearly, wander)
+        #root = chase_or_patrol = Selector("추적 아니면 순찰", chase_boy_if_nearly, patrol)
         self.bt = BehaviorTree(root)
         pass
 
