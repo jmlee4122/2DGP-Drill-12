@@ -110,6 +110,15 @@ class Zombie:
         self.y += distance * math.sin(self.dir)
         pass
 
+    def runaway_from_boy(self, tx, ty):
+        self.state = 'Walk'
+        # 소년으로부터 반대 방향으로 살짝 이동
+        self.dir = math.atan2(self.y - ty, self.x - tx)
+        distance = game_framework.frame_time * RUN_SPEED_PPS
+        self.x += distance * math.cos(self.dir)
+        self.y += distance * math.sin(self.dir)
+        pass
+
 
 
     def move_to(self, r=0.5):
@@ -154,9 +163,6 @@ class Zombie:
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.RUNNING
-
-    def runaway_from_boy(self, x, y):
-        pass
 
     def get_patrol_location(self): # 다음 순찰 위치 획득
         # 여기를 채우시오.
